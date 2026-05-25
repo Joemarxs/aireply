@@ -1,0 +1,79 @@
+.page { padding: 24px 0 80px; animation: fadeUp 0.3s ease; }
+@keyframes fadeUp { from { opacity:0; transform: translateY(8px); } to { opacity:1; } }
+.pageHead { margin-bottom: 20px; }
+.pageLabel { font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.14em; color: var(--danger); margin-bottom: 6px; }
+.pageTitle { font-size: 1.5rem; font-weight: 300; letter-spacing: -0.02em; color: var(--ink); }
+
+.tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--border); margin-bottom: 20px; }
+.tab  { background: none; border: none; font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.05em; color: var(--ink-muted); cursor: pointer; padding: 8px 16px 10px; border-bottom: 2px solid transparent; margin-bottom: -1px; transition: color 0.15s, border-color 0.15s; }
+.tab:hover { color: var(--ink); }
+.tabActive { color: var(--accent) !important; border-bottom-color: var(--accent) !important; }
+
+/* Overview grid */
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+@media (max-width: 600px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+.statCard { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 18px; display: flex; flex-direction: column; gap: 6px; }
+.statVal   { font-family: var(--mono); font-size: 1.5rem; font-weight: 400; color: var(--ink); }
+.statLabel { font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.08em; color: var(--ink-muted); }
+.accent_green .statVal  { color: var(--success); }
+.accent_yellow .statVal { color: var(--accent); }
+
+/* Section */
+.section { display: flex; flex-direction: column; gap: 14px; }
+.sectionHead { display: flex; align-items: center; justify-content: space-between; }
+.sectionTitle { font-size: 0.9rem; font-weight: 400; color: var(--ink); }
+
+/* Table */
+.tableWrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-lg); }
+.table { width: 100%; border-collapse: collapse; }
+.table th { font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.1em; color: var(--ink-muted); padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--border); background: var(--surface); white-space: nowrap; }
+.table td { font-size: 0.82rem; color: var(--ink); padding: 10px 14px; border-bottom: 1px solid var(--border); }
+.table tr:last-child td { border-bottom: none; }
+.table tr:hover td { background: var(--surface2); }
+.mono { font-family: var(--mono); font-size: 0.75rem !important; }
+
+/* Badges */
+.badge { font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.06em; padding: 3px 8px; border-radius: 20px; border: 1px solid; }
+.badgeGreen  { color: var(--success); border-color: #1a4030; }
+.badgeYellow { color: var(--accent);  border-color: var(--accent-dim); }
+.badgeGray   { color: var(--ink-muted); border-color: var(--border2); }
+.badgeRed    { color: var(--danger); border-color: #4a2020; }
+.popularMark { color: var(--accent); }
+
+/* Actions */
+.actions { display: flex; gap: 8px; }
+.editBtn { background: none; border: 1px solid var(--border2); border-radius: var(--radius); font-family: var(--mono); font-size: 0.65rem; color: var(--ink-muted); cursor: pointer; padding: 4px 10px; transition: all 0.15s; }
+.editBtn:hover { border-color: #555; color: var(--ink); }
+.delBtn  { background: none; border: 1px solid transparent; border-radius: var(--radius); font-family: var(--mono); font-size: 0.65rem; color: var(--ink-dim); cursor: pointer; padding: 4px 10px; transition: all 0.15s; }
+.delBtn:hover  { border-color: #4a2020; color: var(--danger); }
+
+/* Toggle btn */
+.toggleBtn { border: 1px solid var(--border2); border-radius: var(--radius); font-family: var(--mono); font-size: 0.62rem; cursor: pointer; padding: 4px 8px; transition: all 0.15s; }
+.toggleOn  { background: #0a1a10; border-color: #1a4030; color: var(--success); }
+.toggleOff { background: var(--surface2); color: var(--ink-muted); }
+
+.planSelect { background: var(--surface2); border: 1px solid var(--border2); border-radius: var(--radius); color: var(--ink); font-family: var(--mono); font-size: 0.7rem; padding: 5px 8px; outline: none; cursor: pointer; }
+
+/* Buttons */
+.addBtn { background: var(--accent); color: #000; border: none; border-radius: var(--radius); font-family: var(--mono); font-size: 0.72rem; font-weight: 500; padding: 8px 16px; cursor: pointer; transition: background 0.15s; white-space: nowrap; }
+.addBtn:hover:not(:disabled) { background: #d8ff60; }
+.addBtn:disabled { opacity: 0.4; cursor: not-allowed; }
+.cancelBtn { background: none; border: none; font-family: var(--mono); font-size: 0.72rem; color: var(--ink-muted); cursor: pointer; }
+
+/* Search */
+.searchRow { display: flex; gap: 8px; }
+.searchInput { flex: 1; background: var(--surface2); border: 1px solid var(--border2); border-radius: var(--radius); color: var(--ink); font-family: var(--mono); font-size: 0.8rem; padding: 9px 14px; outline: none; transition: border-color 0.15s; }
+.searchInput:focus { border-color: var(--accent-dim); }
+
+/* Plan form */
+.planForm { background: var(--surface); border: 1px solid var(--accent-dim); border-radius: var(--radius-lg); padding: 20px; }
+.formGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 560px) { .formGrid { grid-template-columns: 1fr; } }
+.fullWidth { grid-column: 1 / -1; }
+.formField { display: flex; flex-direction: column; gap: 5px; }
+.formLabel { font-family: var(--mono); font-size: 0.58rem; letter-spacing: 0.1em; color: var(--ink-muted); }
+.inp { background: var(--surface2); border: 1px solid var(--border2); border-radius: var(--radius); color: var(--ink); font-family: var(--mono); font-size: 0.8rem; padding: 9px 12px; outline: none; width: 100%; transition: border-color 0.15s; resize: vertical; }
+.inp:focus { border-color: var(--accent-dim); }
+.checkRow  { display: flex; gap: 20px; align-items: center; grid-column: 1 / -1; }
+.checkLabel { font-family: var(--mono); font-size: 0.72rem; color: var(--ink-muted); display: flex; align-items: center; gap: 6px; cursor: pointer; }
+.formActions { display: flex; gap: 10px; align-items: center; grid-column: 1 / -1; }

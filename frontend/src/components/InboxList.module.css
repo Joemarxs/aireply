@@ -1,0 +1,54 @@
+.list { display: flex; flex-direction: column; gap: 2px; }
+.empty { font-family: var(--mono); font-size: 0.78rem; color: var(--ink-muted); padding: 32px 0; text-align: center; }
+
+.row {
+  display: flex; align-items: center; gap: 8px;
+  padding: 4px 8px 4px 12px;
+  border-radius: var(--radius);
+  border: 1px solid transparent;
+  transition: background 0.12s, border-color 0.12s;
+  animation: fadeRow 0.3s ease both;
+}
+@keyframes fadeRow {
+  from { opacity: 0; transform: translateX(-6px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+.row:hover    { background: var(--surface2); }
+.active       { background: var(--surface2) !important; border-color: var(--accent-dim) !important; }
+.unread .sender { color: var(--ink); font-weight: 500; }
+.replied      { opacity: 0.65; }
+.replied.active { opacity: 1; border-color: #1a4030 !important; }
+
+/* Checkbox */
+.checkWrap { position: relative; flex-shrink: 0; cursor: pointer; }
+.check { position: absolute; opacity: 0; width: 0; height: 0; }
+.checkBox {
+  display: flex; align-items: center; justify-content: center;
+  width: 16px; height: 16px; border-radius: 3px;
+  border: 1px solid var(--border2);
+  font-size: 0.6rem; color: var(--accent); font-family: var(--mono);
+  transition: border-color 0.15s, background 0.15s;
+  user-select: none;
+}
+.check:checked + .checkBox { border-color: var(--accent); background: #1a2800; }
+
+/* Row content */
+.content {
+  flex: 1; display: flex; align-items: center; gap: 8px;
+  background: none; border: none; cursor: pointer; text-align: left; padding: 8px 0; min-width: 0;
+}
+
+.indicators { width: 14px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+.dot        { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); display: block; }
+.repliedDot { font-size: 0.6rem; color: var(--success); line-height: 1; }
+
+.meta { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.sender  { font-family: var(--mono); font-size: 0.68rem; color: var(--ink-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.subject { font-size: 0.82rem; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 300; }
+
+.right { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; flex-shrink: 0; }
+.repliedTag {
+  font-family: var(--mono); font-size: 0.58rem; letter-spacing: 0.06em;
+  color: var(--success); border: 1px solid #1a4030; border-radius: 10px; padding: 1px 6px;
+}
+.date { font-family: var(--mono); font-size: 0.62rem; color: var(--ink-muted); }

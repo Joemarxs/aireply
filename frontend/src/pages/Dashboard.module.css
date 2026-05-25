@@ -1,0 +1,151 @@
+.page { padding: 40px 0 48px; animation: fadeUp 0.4s ease; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.greeting { margin-bottom: 36px; }
+.greetLabel { font-family: var(--mono); font-size: 0.65rem; letter-spacing: 0.14em; color: var(--ink-muted); margin-bottom: 8px; }
+.greetTitle { font-size: 2rem; font-weight: 300; letter-spacing: -0.03em; color: var(--ink); }
+.greetName  { color: var(--accent); }
+
+.loading { font-family: var(--mono); font-size: 0.78rem; color: var(--ink-muted); padding: 40px 0; }
+.error   { font-family: var(--mono); font-size: 0.78rem; color: var(--danger); padding: 16px; background: #1a0a0a; border: 1px solid #4a2020; border-radius: var(--radius); }
+
+/* ── Stat grid ── */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 20px;
+}
+@media (max-width: 700px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: border-color 0.2s;
+}
+.card:hover { border-color: var(--border2); }
+.cardAccent { border-color: var(--accent-dim); }
+.cardAccent .cardVal { color: var(--accent); }
+
+.cardVal   { font-family: var(--mono); font-size: 1.8rem; font-weight: 400; color: var(--ink); line-height: 1; }
+.cardLabel { font-family: var(--mono); font-size: 0.65rem; letter-spacing: 0.08em; color: var(--ink-muted); }
+
+/* ── Chart card ── */
+.chartCard {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  margin-bottom: 10px;
+}
+.chartHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+.chartLabel { font-family: var(--mono); font-size: 0.65rem; letter-spacing: 0.1em; color: var(--accent); }
+.chartTotal { font-family: var(--mono); font-size: 0.65rem; color: var(--ink-muted); }
+
+.bars { display: flex; gap: 8px; align-items: flex-end; height: 80px; }
+.barCol { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; height: 100%; }
+.barTrack { flex: 1; width: 100%; display: flex; align-items: flex-end; }
+.bar {
+  width: 100%;
+  background: var(--accent);
+  border-radius: 3px 3px 0 0;
+  min-height: 2px;
+  transition: height 0.5s ease;
+  opacity: 0.85;
+}
+.barLabel { font-family: var(--mono); font-size: 0.6rem; color: var(--ink-muted); }
+.barVal   { font-family: var(--mono); font-size: 0.6rem; color: var(--ink-dim); }
+
+/* ── Breakdown card ── */
+.breakdownCard {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 10px;
+}
+.progressRow { display: flex; align-items: center; gap: 12px; }
+.progLabel  { font-family: var(--mono); font-size: 0.68rem; color: var(--ink-muted); width: 48px; flex-shrink: 0; }
+.progTrack  { flex: 1; height: 4px; background: var(--border2); border-radius: 2px; overflow: hidden; }
+.progBarAuto   { height: 100%; background: var(--accent); border-radius: 2px; transition: width 0.6s ease; }
+.progBarManual { height: 100%; background: var(--ink-muted); border-radius: 2px; transition: width 0.6s ease; }
+.progVal { font-family: var(--mono); font-size: 0.68rem; color: var(--ink-muted); width: 24px; text-align: right; flex-shrink: 0; }
+
+/* ── Actions ── */
+.actions { margin-top: 28px; }
+.cta {
+  background: var(--accent); color: #000; border: none; border-radius: var(--radius);
+  font-family: var(--mono); font-size: 0.82rem; font-weight: 500; letter-spacing: 0.04em;
+  padding: 12px 28px; cursor: pointer; transition: background 0.15s;
+}
+.cta:hover { background: #d8ff60; }
+
+/* ── Inbox overview row ── */
+.inboxOverview {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 20px;
+}
+@media (max-width: 700px) { .inboxOverview { grid-template-columns: repeat(2, 1fr); } }
+
+.overviewCard {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  display: flex; flex-direction: column; gap: 6px;
+}
+.overviewVal   { font-family: var(--mono); font-size: 2rem; font-weight: 400; color: var(--ink); line-height: 1; }
+.overviewLabel { font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.08em; color: var(--ink-muted); }
+
+.accent_green  { border-color: #1a4030; }
+.accent_green .overviewVal { color: var(--success); }
+.accent_yellow { border-color: var(--accent-dim); }
+.accent_yellow .overviewVal { color: var(--accent); }
+.accent_blue   { border-color: #1a2a40; }
+.accent_blue .overviewVal { color: #6ab0f5; }
+
+/* ── Inbox status bar ── */
+.statusTrack {
+  height: 8px; border-radius: 4px; background: var(--border2);
+  overflow: hidden; display: flex; margin: 12px 0 10px;
+}
+.statusReplied { height: 100%; background: var(--success); transition: width 0.6s ease; }
+.statusPending { height: 100%; background: var(--accent);  transition: width 0.6s ease; }
+
+.statusLegend  { display: flex; gap: 16px; }
+.legendReplied { font-family: var(--mono); font-size: 0.65rem; color: var(--success); }
+.legendPending { font-family: var(--mono); font-size: 0.65rem; color: var(--accent); }
+.legendUnread  { font-family: var(--mono); font-size: 0.65rem; color: #6ab0f5; }
+
+/* Greet row */
+.greetRow { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
+.refreshBtn {
+  background: none; border: 1px solid var(--border2); border-radius: var(--radius);
+  font-family: var(--mono); font-size: 0.68rem; color: var(--ink-muted);
+  cursor: pointer; padding: 7px 14px; white-space: nowrap; min-height: 34px;
+  transition: border-color 0.15s, color 0.15s; flex-shrink: 0;
+}
+.refreshBtn:hover:not(:disabled) { border-color: var(--accent-dim); color: var(--accent); }
+.refreshBtn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* Overview sub-label */
+.overviewSub { font-family: var(--mono); font-size: 0.58rem; color: var(--ink-dim); letter-spacing: 0.06em; }
